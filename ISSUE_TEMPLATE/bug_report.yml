@@ -19,7 +19,7 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Ortam
-      placeholder: "Örn. Node 22 / Python 3.12 / Go 1.24 / Java 17, macOS"
+      label: Paket sürümü ve ortam
+      placeholder: "Örn. izmir-open-data-js 2.6.0, Node 22.12, macOS"
     validations:
       required: false

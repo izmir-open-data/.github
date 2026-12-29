@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Güvenlik açığı bildirimi
+    url: https://github.com/izmir-open-data/.github/blob/main/SECURITY.md
+    about: Güvenlik açıklarını herkese açık issue olarak bildirmeyin.
+  - name: Veri portalındaki sorunlar
+    url: https://acikveri.bizizmir.com/
+    about: Eksik veya hatalı veri için belediyenin açık veri portalına başvurun.
