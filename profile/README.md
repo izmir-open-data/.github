@@ -1,65 +1,67 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/izmir-open-data/.github/main/assets/banner.svg" alt="İzmir Open Data" width="100%" />
+  <a href="https://izmir-open-data.github.io/"><img src="https://raw.githubusercontent.com/izmir-open-data/izmir-open-data-go/main/assets/routes.svg" alt="İzmir Körfezi çevresindeki ESHOT otobüs güzergahları, 200 numaralı hat vurgulu" width="100%"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/SDKs-JS%20%C2%B7%20Python%20%C2%B7%20Go%20%C2%B7%20Java-0284c7?style=flat-square" alt="4 SDK Languages" />
-  <img src="https://img.shields.io/badge/CKAN-260%2B%20Datasets-16a34a?style=flat-square" alt="260+ Datasets" />
-  <img src="https://img.shields.io/badge/Protocol-REST%20%C2%B7%20CKAN%20%C2%B7%20MCP-ea580c?style=flat-square" alt="REST CKAN MCP" />
-  <img src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" alt="Apache-2.0" />
-</p>
+# İzmir Open Data
 
-**İzmir Open Data**, İzmir Büyükşehir Belediyesi'nin açık veri servisleri (`openapi.izmir.bel.tr`, `acikveriwapi.izmir.bel.tr`, `acikveri.bizizmir.com`) için dört programlama dilinde geliştirilmiş tip güvenli SDK'ları, komut satırı araçlarını, Model Context Protocol (MCP) sunucularını ve etkileşimli harita uygulamalarını tek çatıda toplar.
+İzmir Büyükşehir Belediyesi'nin açık verisini kullanmak için TypeScript, Python, Go ve Java kütüphaneleri, terminal araçları, MCP sunucuları ve haritalar. API anahtarı gerekmez.
 
-> **English:** Community-driven open-source organization providing typed SDKs (TypeScript/JS, Python, Go, Java 17), CLI tools, MCP servers, and live interactive map apps for Izmir Metropolitan Municipality open-data APIs.
+[Web sitesi](https://izmir-open-data.github.io/) | [Haritayı açın](https://izmirharitalari.atacanymc.com.tr/) | [English](#english)
 
----
+## Dilinizi seçin
 
-## SDK Ekosistemi
+| Dil | Kurulum | Terminal | MCP | |
+| :--- | :--- | :--- | :--- | :--- |
+| TypeScript | `npm install izmir-open-data-js` | `izmir-cli` | `izmir-mcp` | [Depo](https://github.com/izmir-open-data/izmir-open-data-js), [belgeler](https://izmir-open-data.github.io/izmir-open-data-js/) |
+| Python | `pip install izmir-open-data-py` | `izmir-data` | `izmir-mcp` | [Depo](https://github.com/izmir-open-data/izmir-open-data-py), [belgeler](https://izmir-open-data.github.io/izmir-open-data-py/) |
+| Go | `go get github.com/AtaCanYmc/izmir-open-data-go` | `izmir` | `izmir-mcp` | [Depo](https://github.com/izmir-open-data/izmir-open-data-go), [belgeler](https://izmir-open-data.github.io/izmir-open-data-go/) |
+| Java 17 | [Kaynaktan veya GitHub Packages](https://github.com/izmir-open-data/izmir-open-data-java#readme) | Yok | Yok | [Depo](https://github.com/izmir-open-data/izmir-open-data-java), [belgeler](https://izmir-open-data.github.io/izmir-open-data-java/) |
 
-| Dil | Depo | CLI | MCP | Canlı Dokümantasyon | Öne Çıkan Özellikler |
-| :--- | :--- | :---: | :---: | :--- | :--- |
-| **TypeScript / JS** | [izmir-open-data-js](https://github.com/izmir-open-data/izmir-open-data-js) | `izmir-cli` | `izmir-mcp` | [Web Sitesi](https://izmir-open-data.github.io/izmir-open-data-js/) | 35 servis ad alanı, CKAN sorgu oluşturucu, önbellek, retry, akış, GeoJSON, Homebrew. |
-| **Python** | [izmir-open-data-py](https://github.com/izmir-open-data/izmir-open-data-py) | Var | Var | [Web Sitesi](https://izmir-open-data.github.io/izmir-open-data-py/) | Asenkron Python istemcisi, terminal aracı ve yapay zeka istemcileri için MCP sunucusu. |
-| **Go** | [izmir-open-data-go](https://github.com/izmir-open-data/izmir-open-data-go) | Var | Var | [Web Sitesi](https://izmir-open-data.github.io/izmir-open-data-go/) | Dış bağımlılığı olmayan Go SDK, hızlı tek ikili CLI ve MCP sunucusu. |
-| **Java** | [izmir-open-data-java](https://github.com/izmir-open-data/izmir-open-data-java) | - | - | [README](https://github.com/izmir-open-data/izmir-open-data-java#readme) | Java 17 Records tabanlı asenkron ve tip güvenli kurumsal istemci. |
+Go modülü ilk adını korur, bu yüzden yolu `AtaCanYmc` ile başlar.
 
-### Hızlı Kurulum
+## Bu gece kaç eczane nöbetçi?
 
-```bash
-# TypeScript / JavaScript
-npm install izmir-open-data-js
+```python
+import asyncio
+from izmir_open_data import IzmirClient
 
-# Python
-pip install izmir-open-data
+async def main():
+    async with IzmirClient() as client:
+        eczaneler = await client.eczaneler.get_nobetci_list()
+        print(f"{len(eczaneler)} nöbetçi eczane")
 
-# Go
-go get github.com/izmir-open-data/izmir-open-data-go
+asyncio.run(main())
 ```
 
----
+29 Aralık 2026 çıktısı:
 
-## Açık Veri Haritaları ve Web Uygulamaları
+```text
+73 nöbetçi eczane
+```
 
-| Uygulama | Depo | Canlı Adres | Açıklama |
-| :--- | :--- | :--- | :--- |
-| **İzmir Açık Veri Haritaları** | [izbb-acikveri-haritalari](https://github.com/izmir-open-data/izbb-acikveri-haritalari) | [izmirharitalari.atacanymc.com.tr](https://izmirharitalari.atacanymc.com.tr/) | ESHOT, İZBAN, metro, park, kültür ve önemli noktaları tek etkileşimli PWA haritasında sunar. |
-| **İzmir Nöbetçi Eczane Haritası** | [izmir-nobetci-eczane-haritasi](https://github.com/izmir-open-data/izmir-nobetci-eczane-haritasi) | [izmirnobetcieczaneharitasi.live](https://izmirnobetcieczaneharitasi.live) | İzmir genelindeki nöbetçi eczaneleri ilçe sınırlarına bağlı kalmaksızın konum odaklı gösterir. |
+Aynı örnek [web sitesinde](https://izmir-open-data.github.io/#sdk) dört dilde var.
 
----
+## Haritalar
 
-## Veri Kaynakları
+<a href="https://izmirharitalari.atacanymc.com.tr/"><img src="https://raw.githubusercontent.com/izmir-open-data/izbb-acikveri-haritalari/main/docs/images/screenshots/map-selected-light.webp" alt="İzmir Açık Veri Haritaları: nöbetçi eczane listesi, seçili eczanenin ayrıntıları ve harita" width="720"></a>
 
-- **Belediye Open API:** `https://openapi.izmir.bel.tr/api/` (ESHOT, İZBAN, Metro, Tramvay, Vapur, BİSİM, Nöbetçi Eczaneler, CBS vb.)
-- **Yeni Açık Veri API:** `https://acikveriwapi.izmir.bel.tr/` (İZSU baraj, su kalitesi ve OData servisleri)
-- **CKAN Açık Veri Portalı:** `https://acikveri.bizizmir.com/api/3/action/` (260+ veri seti ve Datastore)
+- [İzmir Açık Veri Haritaları](https://izmirharitalari.atacanymc.com.tr/): 42 veri katmanı tek uygulamada. [Kaynak kod](https://github.com/izmir-open-data/izbb-acikveri-haritalari)
+- [Nöbetçi eczaneler](https://izmirharitalari.atacanymc.com.tr/?map=nobetci-eczaneler): tüm nöbetçi eczaneler ilçe seçmeden tek haritada. [Bağımsız uygulamanın kaynak kodu](https://github.com/izmir-open-data/izmir-nobetci-eczane-haritasi)
 
----
+## Veri kaynakları
 
-## Topluluk ve Yönetişim
+| Kaynak | İçerik |
+| :--- | :--- |
+| `openapi.izmir.bel.tr` | Yaklaşan otobüsler, nöbetçi eczaneler, sağlık ve kamu kurumları |
+| `acikveriwapi.izmir.bel.tr` | İZSU baraj doluluğu ve su kalitesi |
+| [`acikveri.bizizmir.com`](https://acikveri.bizizmir.com/) | Veri kataloğu, CSV dosyaları ve sorgulanabilir tablolar |
 
-- [Katkı Rehberi](../CONTRIBUTING.md)
-- [Güvenlik Politikası](../SECURITY.md)
-- [Davranış Kuralları](../CODE_OF_CONDUCT.md)
+## Katkı
 
-<sub>İzmir Open Data, İzmir Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan bağımsız bir açık kaynak topluluk organizasyonudur. Tüm projeler açık kaynak lisanslarıyla geliştirilmektedir.</sub>
+[Katkı rehberi](https://github.com/izmir-open-data/.github/blob/main/CONTRIBUTING.md) | [Güvenlik açığı bildirme](https://github.com/izmir-open-data/.github/blob/main/SECURITY.md) | [Davranış kuralları](https://github.com/izmir-open-data/.github/blob/main/CODE_OF_CONDUCT.md)
+
+## English
+
+Open-source TypeScript, Python, Go, and Java libraries for İzmir Metropolitan Municipality open data, plus command-line tools, MCP servers, and maps. No API key is required. The install commands above work as written. English READMEs are available for [Python](https://github.com/izmir-open-data/izmir-open-data-py/blob/main/README.en.md) and [Go](https://github.com/izmir-open-data/izmir-open-data-go/blob/main/README.en.md).
+
+<sub>İzmir Open Data bağımsız bir topluluk projesidir. İzmir Büyükşehir Belediyesi ile resmi bağlantısı yoktur. | This is an independent community project with no official ties to the municipality.</sub>
